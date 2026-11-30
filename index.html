@@ -13,16 +13,14 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css?v=20">
+<link rel="stylesheet" href="ubx/ubx.css?v=202611301">
 </head>
-<body>
+<body class="ubx-flow">
+<div class="ubx-ring" aria-hidden="true"><img src="ubx/lab-ubflow-ring.png" alt="" width="1200" height="1200"></div>
 <div class="loader" id="loader"><div class="ld-in"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="ld-track"/><circle cx="60" cy="60" r="54" class="ld-bar" id="ldBar"/></svg><img src="assets/img/un.png" alt=""></div></div>
 <div class="cursor" id="cur"><i></i><b></b></div>
 
-<header class="nav" id="nav">
-  <a class="brand" href="#top"><img src="assets/img/un.png" alt="UN"><span>flow</span></a>
-  <nav><a class="tl" href="#try">Try it</a><a class="tl" href="#inside">Inside</a><a class="tl" href="#specs">Specs</a><a class="tl" href="https://uniquebaby.de/lab">UB Lab</a></nav>
-  <a class="btn sm" href="#download">Download beta <span>→</span></a>
-</header>
+<header class="gh" id="nav"><div class="gh-in"><div class="gh-l"><a class="gh-logo" href="https://uniquebaby.de/" aria-label="Back to UNIQUEBABY"><img class="w" src="ubx/uniquebaby.png" alt="UNIQUEBABY" height="17"><img class="m" src="ubx/ub-small.png" alt="UNIQUEBABY" height="24"></a><a class="gh-prod" href="#top">flow<span class="t">Beta</span></a></div><div class="gh-r"><button class="gh-menu" type="button" aria-expanded="false" aria-controls="gh-nav" onclick="var o=this.closest('.gh').classList.toggle('open');this.setAttribute('aria-expanded',o)"><i aria-hidden="true"></i>Menu</button><nav aria-label="Navigation"><ul class="gh-nav" id="gh-nav"><li><a href="#try">Try it</a></li><li><a href="#inside">Inside</a></li><li><a href="#specs">Specs</a></li><li><a href="https://uniquebaby.de/lab">UB Lab</a></li></ul></nav><a class="btn sm ubx-beta" href="#beta-anfragen" data-app="flow">Request beta</a></div></div></header>
 
 <main id="top">
   <!-- HERO: floating 3D panel over a defocused After Effects workspace -->
@@ -46,7 +44,7 @@
       <p class="lead">flow puts every timeline chore, your ease curves, text animation and motion blur into one panel. One click instead of five menus.</p>
       <div class="ctas">
         <a class="btn" href="#try">Try it live <span>→</span></a>
-        <a class="btn ghost" href="#download">Download beta</a>
+        <a class="btn ghost ubx-beta" href="#beta-anfragen" data-app="flow">Request beta</a>
         <span class="soon">Buy · coming soon</span>
       </div>
       <div class="hint-3d">Move your mouse – the panel follows.</div>
@@ -100,13 +98,13 @@
   <!-- DOWNLOAD -->
   <section class="chap" id="download">
     <div class="dl-card">
-      <img class="dl-icon" src="assets/img/icon-512.jpg" alt="flow app icon">
+      <img class="dl-icon" src="assets/img/icon-512.png" alt="flow app icon">
       <div class="dl-t">
         <div class="eyebrow">Free beta · Version <span id="ver">0.2.0</span></div>
         <h2>Get <em>flow.</em></h2>
-        <p>The setup finds your After Effects and Premiere Pro versions, shows you exactly where it installs and comes with its own uninstaller.</p>
+        <p>The beta is available on request: tell us who you are and the installer comes by e-mail. The setup finds your After Effects and Premiere Pro versions, shows you exactly where it installs and comes with its own uninstaller.</p>
         <div class="ctas">
-          <a class="btn" href="download/UBFlow-Setup-0.2.0.exe" download>Download for Windows <span>→</span></a>
+          <a class="btn ubx-beta" href="#beta-anfragen" data-app="flow" data-os="Windows">Request beta <span>→</span></a>
           <button class="btn ghost" disabled title="Not available yet">Buy · coming soon</button>
         </div>
         <p class="fine">Windows may warn on first start because the beta is not code-signed yet: “More info” › “Run anyway”. Bugs &amp; ideas: <a class="tl" href="mailto:support@uniquebaby.de">support@uniquebaby.de</a></p>
@@ -117,11 +115,12 @@
 
 <footer class="foot">
   <a class="next" href="https://uniquebaby.de/lab"><span class="eyebrow">Next chapter</span><span class="giant-s">UB Lab <em>→</em></span></a>
-  <div class="foot-b"><img src="assets/img/un.png" alt="UN"><span>© 2026 MARES Projects GmbH · HRB 760635 · UNIQUEBABY LAB</span><a class="tl" href="https://uniquebaby.de/impressum">Impressum</a><a class="tl" href="https://uniquebaby.de/datenschutz">Datenschutz</a></div>
+  <div class="ft ft--flow"><div class="wrap"><div class="ft-l"><a href="https://uniquebaby.de/" aria-label="UNIQUEBABY"><img src="ubx/uniquebaby.png" alt="UNIQUEBABY"></a><span>© 2026</span></div><nav aria-label="Legal"><a href="https://uniquebaby.de/">Home</a><a href="https://uniquebaby.de/lab">UB Lab</a><a href="https://uniquebaby.de/impressum">Imprint</a><a href="https://uniquebaby.de/datenschutz">Privacy</a></nav></div></div>
 </footer>
 
 <script src="app/js/ease.js"></script>
 <script src="assets/demo.js?v=20"></script>
 <script src="assets/site.js?v=20"></script>
+<script src="ubx/ubx-beta.js?v=202611301" defer></script>
 </body>
 </html>
