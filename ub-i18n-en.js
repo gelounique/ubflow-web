@@ -63,7 +63,6 @@ window.UB_I18N_EN = {
  "Rechner.": "machine.",
  "2019 und neuer": "2019 and newer",
  "2020 und neuer": "2020 and newer",
- "Windows 11 · macOS folgt später": "Windows 11 · macOS coming later",
  "Installation": "Install",
  "Ein Setup für jede installierte Version · keine Admin-Rechte": "One setup for every installed version · no admin rights",
  "Rückgängig": "Undo",
@@ -74,10 +73,8 @@ window.UB_I18N_EN = {
  "alt=\"flow-App-Icon\"": "alt=\"flow app icon\"",
  "Kostenlose Beta · Version": "Free beta · Version",
  "Hol dir": "Get",
- "Die Beta gibt es auf Anfrage: Sag uns, wer du bist, und der Installer kommt per E-Mail. Das Setup findet deine After-Effects- und Premiere-Pro-Versionen, zeigt dir genau, wohin es installiert, und bringt einen eigenen Uninstaller mit.": "The beta is available on request: tell us who you are and the installer comes by e-mail. The setup finds your After Effects and Premiere Pro versions, shows you exactly where it installs and comes with its own uninstaller.",
  "data-os=\"Windows\">Beta anfragen": "data-os=\"Windows\">Request beta",
  "@Noch nicht verfügbar": "Not available yet",
- "Windows warnt beim ersten Start eventuell, weil die Beta noch nicht code-signiert ist: „Weitere Informationen“ › „Trotzdem ausführen“. Bugs & Ideen:": "Windows may warn on first start because the beta is not code-signed yet: “More info” › “Run anyway”. Bugs & ideas:",
  "Nächstes Kapitel": "Next chapter",
  "Startseite": "Home",
  "Impressum": "Imprint",
@@ -87,10 +84,11 @@ window.UB_I18N_EN = {
  "§Fünf Studios. <em>Ein Panel.</em>": "Five studios. <em>One panel.</em>",
  "§Gebaut für <em>deinen</em> Rechner.": "Built for <em>your</em> machine.",
  "§Hol dir <em>flow.</em>": "Get <em>flow.</em>",
- "§Windows warnt beim ersten Start eventuell, weil die Beta noch nicht code-signiert ist: „Weitere Informationen“ › „Trotzdem ausführen“. Bugs &amp; Ideen: <a class=\"tl\" href=\"mailto:support@uniquebaby.de\">support@uniquebaby.de</a>": "Windows may warn on first start because the beta is not code-signed yet: “More info” › “Run anyway”. Bugs &amp; ideas: <a class=\"tl\" href=\"mailto:support@uniquebaby.de\">support@uniquebaby.de</a>",
  "§KEEPITCOMIN – Main <span class=\"muted\">· Ebenen anklicken zum Auswählen · Strg+Klick für mehrere</span>": "KEEPITCOMIN – Main <span class=\"muted\">· click layers to select · Ctrl+click for more</span>",
  "@flow – Creative Workflow Control für After Effects & Premiere Pro · UNIQUEBABY LAB": "flow – Creative Workflow Control for After Effects & Premiere Pro · UNIQUEBABY LAB",
  "@flow von UNIQUEBABY LAB: ein Panel für After Effects und Premiere Pro. Quick-Tools, Ease-Graph, Textanimation, Bewegungsunschärfe und Shortcuts. Weniger klicken. Mehr erschaffen.": "flow by UNIQUEBABY LAB: one panel for After Effects and Premiere Pro. Quick tools, ease graph, text animation, motion blur and shortcuts. Less clicking. More creating.",
  "@flow – Weniger klicken. Mehr erschaffen.": "flow – Less clicking. More creating.",
- "@Ein Panel für After Effects und Premiere Pro. Direkt im Browser live ausprobieren.": "One panel for After Effects and Premiere Pro. Try it live in your browser."
+ "@Ein Panel für After Effects und Premiere Pro. Direkt im Browser live ausprobieren.": "One panel for After Effects and Premiere Pro. Try it live in your browser.",
+ "Die Beta gibt es auf Anfrage für Windows und Mac (Apple Silicon & Intel): Sag uns, wer du bist, und der Installer kommt per E-Mail. Das Setup findet deine After-Effects- und Premiere-Pro-Versionen automatisch, zeigt dir genau, wohin es installiert, und bringt einen eigenen Uninstaller mit.": "The beta is available on request for Windows and Mac (Apple Silicon & Intel): tell us who you are and the installer comes by e-mail. The setup finds your After Effects and Premiere Pro versions automatically, shows you exactly where it installs and comes with its own uninstaller.",
+ "§Die Beta ist noch nicht code-signiert. Windows warnt deshalb beim ersten Start („Weitere Informationen“ › „Trotzdem ausführen“), der Mac-Installer wird per Rechtsklick › „Öffnen“ gestartet. Bugs &amp; Ideen: <a class=\"tl\" href=\"mailto:support@uniquebaby.de\">support@uniquebaby.de</a>": "The beta is not code-signed yet. Windows therefore warns on first start (“More info” › “Run anyway”); start the Mac installer with right-click › “Open”. Bugs &amp; ideas: <a class=\"tl\" href=\"mailto:support@uniquebaby.de\">support@uniquebaby.de</a>"
 };
