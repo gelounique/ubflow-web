@@ -1,5 +1,6 @@
 /* flow – Wörterbuch DE → EN (Standard der Seite ist Deutsch) */
 window.UB_I18N_EN = {
+ "Kontakt":"Contact",
  "flow – Creative Workflow Control für After Effects & Premiere Pro · UNIQUEBABY LAB": "flow – Creative Workflow Control for After Effects & Premiere Pro · UNIQUEBABY LAB",
  "flow von UNIQUEBABY LAB: ein Panel für After Effects und Premiere Pro. Quick-Tools, Ease-Graph, Textanimation, Bewegungsunschärfe und Shortcuts. Weniger klicken. Mehr erschaffen.": "flow by UNIQUEBABY LAB: one panel for After Effects and Premiere Pro. Quick tools, ease graph, text animation, motion blur and shortcuts. Less clicking. More creating.",
  "flow – Weniger klicken. Mehr erschaffen.": "flow – Less clicking. More creating.",
