@@ -1,0 +1,64 @@
+# flow – baut den macOS-Installer (.pkg in .dmg, universal: Apple Silicon + Intel), testet Installation/Erkennung/Deinstallation.
+# Ergebnis liegt als Workflow-Artifact "flow-macOS" (nicht öffentlich) – bitte nicht als Release veröffentlichen, solange die Beta nur auf Anfrage läuft.
+name: flow macOS Installer
+on:
+  push:
+    branches: [main]
+    paths: [".github/mac-installer/**", ".github/workflows/mac.yml"]
+  workflow_dispatch: {}
+permissions: { contents: read }
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Panel-Syntax prüfen
+        run: |
+          for f in .github/mac-installer/payload/lab.uniquebaby.ubflow/js/*.js; do node --check "$f"; done
+          plutil -lint .github/mac-installer/distribution.xml || xmllint --noout .github/mac-installer/distribution.xml
+      - name: Installer bauen
+        run: bash .github/mac-installer/build.sh 0.2.0 dist
+      - name: Installationstest (mit Fake-Adobe-Ordnern)
+        run: |
+          sudo mkdir -p "/Applications/Adobe After Effects 2025" "/Applications/Adobe Premiere Pro 2025"
+          hdiutil attach dist/flow-macOS-0.2.0.dmg -nobrowse -mountpoint /tmp/flowdmg
+          ls -la /tmp/flowdmg
+          pkgutil --check-signature "/tmp/flowdmg/flow Installer.pkg" || true
+          sudo installer -pkg "/tmp/flowdmg/flow Installer.pkg" -target / -verbose
+          EXT="/Library/Application Support/Adobe/CEP/extensions/lab.uniquebaby.ubflow"
+          test -f "$EXT/CSXS/manifest.xml"; test -f "$EXT/jsx/host.jsx"; test -f "$EXT/index.html"; test -f "$EXT/js/app.js"
+          echo "--- Log"; cat /Library/Logs/flow-install.log
+          grep -q "After Effects 2025" /Library/Logs/flow-install.log
+          grep -q "Premiere Pro 2025" /Library/Logs/flow-install.log
+          for v in 9 10 11 12 13 14; do echo "CSXS.$v: $(defaults read com.adobe.CSXS.$v PlayerDebugMode)"; test "$(defaults read com.adobe.CSXS.$v PlayerDebugMode)" = "1"; done
+          pkgutil --pkg-info de.uniquebaby.ubflow.panel
+          pkgutil --files de.uniquebaby.ubflow.panel | head -20
+          sudo chown -R "$(id -un)" /tmp/flowdmg 2>/dev/null || true
+          # Deinstaller: App vorhanden und signiert, Befehle wie im Skript
+          test -d "/tmp/flowdmg/flow deinstallieren.app"
+          codesign -v "/tmp/flowdmg/flow deinstallieren.app"
+          sudo rm -rf "$EXT"; sudo pkgutil --forget de.uniquebaby.ubflow.panel
+          test ! -e "$EXT"
+          hdiutil detach /tmp/flowdmg
+      - name: Screenshot-Versuch (Installer-Fenster)
+        continue-on-error: true
+        run: |
+          mkdir -p shots
+          sudo pkgutil --forget de.uniquebaby.ubflow.panel || true
+          hdiutil attach dist/flow-macOS-0.2.0.dmg -nobrowse -mountpoint /tmp/flowdmg2
+          open -a Installer "/tmp/flowdmg2/flow Installer.pkg"
+          sleep 12
+          screencapture -x shots/installer-1.png || true
+          osascript -e 'tell application "System Events" to keystroke return' 2>/dev/null || true
+          sleep 3
+          screencapture -x shots/installer-2.png || true
+          ls -la shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flow-macOS
+          path: |
+            dist/flow-macOS-0.2.0.dmg
+            dist/flow-macOS-0.2.0.dmg.sha256
+            shots/*.png
+          if-no-files-found: warn

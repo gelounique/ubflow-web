@@ -1,0 +1,45 @@
+#!/bin/bash
+# flow – Postinstall: Adobe-Versionen erkennen, Panel freischalten (PlayerDebugMode), Quarantäne entfernen, Hinweis anzeigen
+EXT="/Library/Application Support/Adobe/CEP/extensions/lab.uniquebaby.ubflow"
+LOG="/Library/Logs/flow-install.log"
+{
+  echo "=== flow Installation $(date) ==="
+  # angemeldeter Benutzer (Installer läuft als root)
+  U="$(stat -f%Su /dev/console 2>/dev/null)"
+  [ -z "$U" -o "$U" = "root" ] && U="${USER:-root}"
+  UID_N="$(id -u "$U" 2>/dev/null)"
+  HOME_U="$(dscl . -read "/Users/$U" NFSHomeDirectory 2>/dev/null | sed 's/^NFSHomeDirectory: //')"
+  echo "Benutzer: $U ($UID_N)  Home: $HOME_U"
+
+  xattr -dr com.apple.quarantine "$EXT" 2>/dev/null || true
+  chmod -R a+rX "$EXT" 2>/dev/null || true
+
+  # Adobe-Versionen erkennen
+  FOUND=""
+  for d in /Applications/Adobe\ After\ Effects* /Applications/Adobe\ Premiere\ Pro*; do
+    [ -d "$d" ] || continue
+    n="$(basename "$d")"; n="${n#Adobe }"
+    case "$n" in *Beta*) ;; esac
+    FOUND="${FOUND:+$FOUND, }$n"
+    echo "erkannt: $n"
+  done
+  [ -z "$FOUND" ] && echo "kein After Effects / Premiere Pro in /Applications gefunden"
+
+  # unsignierte CEP-Panels erlauben (CSXS 9–14 deckt AE/Premiere 2019 bis heute ab)
+  for v in 9 10 11 12 13 14; do
+    if [ -n "$UID_N" ] && [ "$U" != "root" ]; then
+      sudo -u "$U" defaults write "com.adobe.CSXS.$v" PlayerDebugMode 1 2>/dev/null && echo "PlayerDebugMode CSXS.$v gesetzt"
+    else
+      defaults write "$HOME_U/Library/Preferences/com.adobe.CSXS.$v" PlayerDebugMode 1 2>/dev/null
+    fi
+  done
+  [ -n "$UID_N" ] && sudo -u "$U" killall cfprefsd 2>/dev/null
+
+  # Hinweis (nicht blockierend)
+  if [ -n "$UID_N" ] && [ "$U" != "root" ]; then
+    if [ -n "$FOUND" ]; then MSG="Installiert für: $FOUND. Adobe neu starten, dann Fenster › Erweiterungen › UBFlow."; else MSG="Installiert. Sobald After Effects oder Premiere Pro läuft: Fenster › Erweiterungen › UBFlow."; fi
+    launchctl asuser "$UID_N" sudo -u "$U" osascript -e "display notification \"$MSG\" with title \"flow ist installiert\"" 2>/dev/null
+  fi
+  echo "fertig"
+} >> "$LOG" 2>&1
+exit 0

@@ -583,6 +583,7 @@
   function hostCmds() { return CMDS.filter(function (c) { return c.host === HOST && !/^label\./.test(c.id); }); }
   function comboOf(e) {
     var k = e.key; if (['Control', 'Shift', 'Alt', 'Meta', 'AltGraph'].indexOf(k) >= 0) return null;
+    if (e.altKey && e.code) { var mm = /^Key([A-Z])$/.exec(e.code) || /^Digit(\d)$/.exec(e.code); if (mm) k = mm[1]; else if (e.code === 'BracketLeft') k = '['; else if (e.code === 'BracketRight') k = ']'; } /* macOS: Option+Taste liefert Sonderzeichen/Dead-Keys */
     if (k === ' ') k = 'Space'; if (k.length === 1) k = k.toUpperCase();
     return (e.ctrlKey || e.metaKey ? 'Ctrl+' : '') + (e.altKey ? 'Alt+' : '') + (e.shiftKey ? 'Shift+' : '') + k;
   }
@@ -636,7 +637,7 @@
   function renderSettings() {
     var v = $('#v-settings'); if (v.innerHTML) return;
     v.innerHTML = card('About', '01', '<div class="about"><canvas id="aboutRing" width="152" height="152"></canvas><div><div style="font-weight:700;font-size:18px;letter-spacing:-.05em">flow ' + VERSION + '</div><div class="hint">Creative Workflow Control<br>Less clicking. More creating.</div></div></div>') +
-      card('Backup', '02', '<p class="hint" style="margin-bottom:10px">Your presets, favorites and shortcuts in one file – saved to Documents\\UBFlow. Import it on another PC.</p><div class="split"><button class="btn ghost sm" id="bExp">Export backup</button><button class="btn ghost sm" id="bImp">Import backup</button></div>') +
+      card('Backup', '02', '<p class="hint" style="margin-bottom:10px">Your presets, favorites and shortcuts in one file – saved to ' + (S.isMac ? 'Documents/UBFlow' : 'Documents\\UBFlow') + '. Import it on another computer.</p><div class="split"><button class="btn ghost sm" id="bExp">Export backup</button><button class="btn ghost sm" id="bImp">Import backup</button></div>') +
       card('Info', '03', '<p class="hint">A UNIQUEBABY LAB product by Gelo Santino Mares · MARES Projects GmbH<br>flow.uniquebaby.de<br><br>User data: ' + esc(S.dir || 'browser storage') + '</p>');
     $('#bExp').onclick = function () { try { toast('Saved to ' + S.exportTo('flow-backup')); } catch (e) { toast(e.message, true); } };
     $('#bImp').onclick = function () { try { var p = S.pickFile(); if (!p) return; var n = S.importFrom(p); toast('Imported ' + n + ' presets'); if (IS_AE) { renderEaseList(); renderTextList(); } } catch (e) { toast('Import failed: ' + e.message, true); } };

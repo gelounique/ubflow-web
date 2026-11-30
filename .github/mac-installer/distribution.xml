@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>flow __VERSION__</title>
+    <organization>de.uniquebaby</organization>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <background file="background.png" mime-type="image/png" alignment="bottomleft" scaling="none"/>
+    <background-darkAqua file="background.png" mime-type="image/png" alignment="bottomleft" scaling="none"/>
+    <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_localSystem="true"/>
+    <installation-check script="checkAdobe()"/>
+    <script>
+    <![CDATA[
+    function checkAdobe() {
+        var years = ['2019','2020','2021','2022','2023','2024','2025','2026','2027','2028','2029','2030'];
+        for (var i = 0; i < years.length; i++) {
+            var y = years[i];
+            if (system.files.fileExistsAtPath('/Applications/Adobe After Effects ' + y) ||
+                system.files.fileExistsAtPath('/Applications/Adobe Premiere Pro ' + y) ||
+                system.files.fileExistsAtPath('/Applications/Adobe After Effects CC ' + y) ||
+                system.files.fileExistsAtPath('/Applications/Adobe Premiere Pro CC ' + y)) {
+                return true;
+            }
+        }
+        my.result.type = 'Warn';
+        my.result.title = 'Kein Adobe-Programm gefunden';
+        my.result.message = 'Auf diesem Mac wurde kein After Effects und kein Premiere Pro (2019 oder neuer) in „Programme“ gefunden. Du kannst flow trotzdem installieren – das Panel erscheint, sobald du After Effects oder Premiere Pro installierst und startest.';
+        return false;
+    }
+    ]]>
+    </script>
+    <choices-outline>
+        <line choice="panel"/>
+    </choices-outline>
+    <choice id="panel" title="flow Panel" description="Das flow-Panel für After Effects und Premiere Pro – automatisch für alle installierten Versionen.">
+        <pkg-ref id="de.uniquebaby.ubflow.panel"/>
+    </choice>
+    <pkg-ref id="de.uniquebaby.ubflow.panel" version="__VERSION__">flow-Panel.pkg</pkg-ref>
+</installer-gui-script>

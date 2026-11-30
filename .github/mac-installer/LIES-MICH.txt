@@ -1,0 +1,26 @@
+flow – Creative Workflow Control für After Effects & Premiere Pro
+by Gelo Santino Mares · UNIQUEBABY LAB · MARES Projects GmbH
+https://flow.uniquebaby.de
+
+INSTALLIEREN
+1. „flow Installer.pkg“ mit RECHTSKLICK › „Öffnen“ starten
+   (macOS warnt, weil der Installer noch nicht notarisiert ist).
+   Falls blockiert: Systemeinstellungen › Datenschutz & Sicherheit › „Trotzdem öffnen“.
+2. Durchklicken, Admin-Passwort eingeben. flow erkennt automatisch alle
+   installierten After-Effects- und Premiere-Pro-Versionen (2019 oder neuer)
+   und schaltet das Panel dafür frei.
+3. After Effects / Premiere Pro neu starten.
+4. Fenster › Erweiterungen › UBFlow.
+
+Funktioniert auf Apple Silicon (M1–M4) und Intel.
+
+WO LIEGT WAS?
+- Panel:       /Library/Application Support/Adobe/CEP/extensions/lab.uniquebaby.ubflow
+- Deine Daten: ~/Library/Application Support/UBFlow (Presets, Favoriten, Shortcuts – bleiben bei Updates)
+- Backup:      Einstellungen › Backup im Panel (landet in Dokumente/UBFlow)
+
+DEINSTALLIEREN
+„flow deinstallieren.app“ doppelklicken (bzw. Rechtsklick › Öffnen).
+Presets und Shortcuts kannst du behalten oder mitlöschen.
+
+Beta-Hinweis: Bugs & Ideen an support@uniquebaby.de

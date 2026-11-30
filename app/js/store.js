@@ -1,10 +1,12 @@
-/* UBFlow – user data store. Lives in %APPDATA%\UBFlow (outside the extension folder) so updates keep presets. */
+/* UBFlow – user data store. Lives outside the extension folder so updates keep presets: %APPDATA%\UBFlow (Windows) · ~/Library/Application Support/UBFlow (macOS). */
 (function (root) {
   'use strict';
   var req = (root.cep_node && root.cep_node.require) || root.require, fs = null, path = null;
   try { fs = req('fs'); path = req('path'); } catch (e) { fs = null; }
   var env = (typeof process !== 'undefined' && process.env) || {};
-  var dir = fs ? path.join(env.APPDATA || env.HOME || '.', 'UBFlow') : null;
+  var isMac = false; try { isMac = (typeof process !== 'undefined' && process.platform === 'darwin') || /Mac/i.test(navigator.platform || ''); } catch (e) {}
+  var base = env.APPDATA || (isMac && env.HOME ? path.join(env.HOME, 'Library', 'Application Support') : (env.HOME || '.'));
+  var dir = fs ? path.join(base, env.APPDATA || isMac ? 'UBFlow' : '.ubflow') : null;
   var file = dir ? path.join(dir, 'userdata.json') : null;
   var DEFAULT = { version: 1, easePresets: [], textPresets: [], favorites: {}, shortcuts: {}, settings: { lastTab: 'quick' } };
 
@@ -60,5 +62,5 @@
     return r && r.data && r.data[0];
   }
 
-  root.UBFStore = { data: data, save: save, exportTo: exportTo, importFrom: importFrom, pickFile: pickFile, hasFs: !!fs, dir: dir };
+  root.UBFStore = { isMac: isMac, data: data, save: save, exportTo: exportTo, importFrom: importFrom, pickFile: pickFile, hasFs: !!fs, dir: dir };
 })(window);
