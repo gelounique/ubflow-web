@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>flow – Creative Workflow Control for After Effects & Premiere Pro · UNIQUEBABY LAB</title>
+<meta name="description" content="flow by UNIQUEBABY LAB: one panel for After Effects and Premiere Pro. Quick tools, ease graph, text animation, motion blur and shortcuts. Less clicking. More creating.">
+<meta property="og:title" content="flow – Less clicking. More creating.">
+<meta property="og:description" content="One panel for After Effects and Premiere Pro. Try it live in your browser.">
+<meta property="og:image" content="https://flow.uniquebaby.de/assets/img/og.jpg">
+<meta property="og:url" content="https://flow.uniquebaby.de/">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=20">
+</head>
+<body>
+<div class="loader" id="loader"><div class="ld-in"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="ld-track"/><circle cx="60" cy="60" r="54" class="ld-bar" id="ldBar"/></svg><img src="assets/img/un.png" alt=""></div></div>
+<div class="cursor" id="cur"><i></i><b></b></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><img src="assets/img/un.png" alt="UN"><span>flow</span></a>
+  <nav><a class="tl" href="#try">Try it</a><a class="tl" href="#inside">Inside</a><a class="tl" href="#specs">Specs</a><a class="tl" href="https://uniquebaby.de/lab">UB Lab</a></nav>
+  <a class="btn sm" href="#download">Download beta <span>→</span></a>
+</header>
+
+<main id="top">
+  <!-- HERO: floating 3D panel over a defocused After Effects workspace -->
+  <section class="hero" id="hero">
+    <div class="h-stage" id="stage">
+      <div class="h-bg" id="hbg"><img src="assets/img/ae-bg.jpg" alt="" aria-hidden="true"></div>
+      <div class="h-orb"></div>
+      <div class="h-scene" id="scene">
+        <div class="h-panel"><img src="assets/img/panel-hero.jpg" alt="flow panel in After Effects"><i class="h-edge"></i></div>
+        <div class="fly f1" data-d="120"><div class="key"><svg viewBox="0 0 24 24"><path d="M6 4v16"/><path d="M10 12h10M10 12l3.5-3.5M10 12l3.5 3.5"/></svg><span>In</span></div></div>
+        <div class="fly f2" data-d="190"><div class="key wide"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg><span>Precomp</span></div></div>
+        <div class="fly f3" data-d="150"><div class="key grid9"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="fly f4" data-d="240"><div class="key dial"><b>180°</b><span>shutter</span></div></div>
+        <div class="fly f5" data-d="90"><div class="key"><svg viewBox="0 0 24 24"><path d="M3 20C11 20 13 4 21 4"/></svg><span>Easy ease</span></div></div>
+      </div>
+      <div class="h-floor"></div>
+    </div>
+    <div class="h-copy">
+      <div class="eyebrow">UNIQUEBABY LAB · After Effects &amp; Premiere Pro</div>
+      <h1 class="giant"><span class="bl">L</span>ess clicking.<br><em>More creating.</em></h1>
+      <p class="lead">flow puts every timeline chore, your ease curves, text animation and motion blur into one panel. One click instead of five menus.</p>
+      <div class="ctas">
+        <a class="btn" href="#try">Try it live <span>→</span></a>
+        <a class="btn ghost" href="#download">Download beta</a>
+        <span class="soon">Buy · coming soon</span>
+      </div>
+      <div class="hint-3d">Move your mouse – the panel follows.</div>
+    </div>
+  </section>
+
+  <!-- LIVE DEMO -->
+  <section class="chap try" id="try">
+    <div class="chap-h"><span class="onum">01</span><div><div class="eyebrow">Try it right here</div><h2>The real panel. <em>Live.</em></h2>
+      <p class="sub">This is flow itself, running in your browser next to a simulated After Effects. Click layers in the timeline, then hit any tile – the comp reacts. Purple flash = done, red = flow tells you why not.</p></div></div>
+    <div class="demo-wrap" id="demoWrap">
+      <div class="ae ae-live" id="ae">
+        <div class="ae-top"><i></i><i></i><i></i><span>KEEPITCOMIN.aep</span><div class="ae-menu"><b>File</b><b>Edit</b><b>Composition</b><b>Layer</b><b>Effect</b><b>Animation</b><b>View</b><b>Window</b></div></div>
+        <div class="ae-body">
+          <div class="ae-proj"><div class="ae-ph">Project</div><div class="ae-list"><div>▸ Footage</div><div>▸ Precomps</div><div class="sel">▣ KEEPITCOMIN – Main</div><div>▣ Titles</div><div>♪ keepitcomin.wav</div></div></div>
+          <div class="ae-view"><div class="ae-ph">Composition: <b id="compName">KEEPITCOMIN – Main</b><span class="ae-play" id="playBtn" title="Play / pause">❚❚</span></div><canvas id="viewer" width="960" height="540"></canvas><div class="ae-vbar"><span id="tc">0:00:02:00</span><span>Full</span><span id="mbInfo">Motion blur off</span></div></div>
+          <div class="ae-flow"><div class="ae-ph">flow</div><iframe id="flowFrame" title="flow panel demo" src="app/index.html?host=AEFT&amp;demo=1" loading="lazy"></iframe></div>
+          <div class="ae-tl"><div class="ae-ph">KEEPITCOMIN – Main <span class="muted">· click layers to select · Ctrl+click for more</span></div><div class="tl-wrap"><div class="tl-ruler" id="ruler"></div><div class="tl-rows" id="rows"></div><div class="tl-ph" id="tlph"></div></div></div>
+        </div>
+      </div>
+      <div class="demo-note">Demo runs entirely in your browser · nothing is installed</div>
+    </div>
+  </section>
+
+  <!-- INSIDE -->
+  <section class="chap" id="inside">
+    <div class="chap-h"><span class="onum">02</span><div><div class="eyebrow">What's inside</div><h2>Five studios. <em>One panel.</em></h2></div></div>
+    <div class="bento">
+      <article class="b b-big"><div class="b-t"><div class="eyebrow">Quick</div><h3>Every chore, one tap.</h3><p>In, out, trim, split, freeze, precomp, center, fit, fill, null + parent, new layers, labels – and an anchor grid that never makes your layer jump.</p><div class="chips"><i>In / Out</i><i>Trim</i><i>Split</i><i>Freeze</i><i>Anchor grid</i><i>Fit / Fill</i><i>Null + parent</i></div></div><img src="assets/img/shot-quick.jpg" alt="flow Quick tab" loading="lazy"></article>
+      <article class="b"><div class="b-t"><div class="eyebrow">Ease Studio</div><h3>Draw the curve. Feel it move.</h3><p>Drag bezier handles with a live preview, apply to keyframes, read curves back, add overshoot, elastic and bounce as editable expressions.</p></div><img src="assets/img/shot-ease.jpg" alt="flow Ease Studio" loading="lazy"></article>
+      <article class="b"><div class="b-t"><div class="eyebrow">Text Studio</div><h3>Type that lands on the beat.</h3><p>14 presets on native text animators – characters, words or lines, stagger, in and out, random order. Fully editable in After Effects.</p></div><img src="assets/img/shot-text.jpg" alt="flow Text Studio" loading="lazy"></article>
+      <article class="b"><div class="b-t"><div class="eyebrow">Motion blur</div><h3>Shutter angle at your fingertips.</h3><p>One click turns on motion blur for the selected layers and writes the shutter angle into your comp. In Premiere, flow adds a Transform effect per clip.</p><div class="chips"><i>90°</i><i class="on">180°</i><i>270°</i><i>360°</i></div></div></article>
+      <article class="b"><div class="b-t"><div class="eyebrow">Layers</div><h3>Order in seconds.</h3><p>Align, distribute, grid, stagger, sequence, batch rename, find &amp; replace and smart selection.</p></div></article>
+      <article class="b b-wide"><div class="b-t"><div class="eyebrow">Shortcuts &amp; search</div><h3>Ctrl+K. Type. Done.</h3><p>Every command is searchable. Put your favourites on keys with one click on “Use recommended set” – Alt+E for Easy Ease, Alt+M for motion blur.</p></div><img src="assets/img/shot-palette.jpg" alt="flow command search" loading="lazy"></article>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section class="chap" id="specs">
+    <div class="chap-h"><span class="onum">03</span><div><div class="eyebrow">Specs</div><h2>Built for <em>your</em> machine.</h2></div></div>
+    <div class="specs">
+      <div><b>After Effects</b><span>2019 and newer</span></div>
+      <div><b>Premiere Pro</b><span>2020 and newer</span></div>
+      <div><b>System</b><span>Windows 11 · macOS coming later</span></div>
+      <div><b>Install</b><span>One setup for every installed version · no admin rights</span></div>
+      <div><b>Undo</b><span>Every action is one Ctrl+Z</span></div>
+      <div><b>Your data</b><span>Presets &amp; shortcuts survive every update</span></div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="chap" id="download">
+    <div class="dl-card">
+      <img class="dl-icon" src="assets/img/icon-512.jpg" alt="flow app icon">
+      <div class="dl-t">
+        <div class="eyebrow">Free beta · Version <span id="ver">0.2.0</span></div>
+        <h2>Get <em>flow.</em></h2>
+        <p>The setup finds your After Effects and Premiere Pro versions, shows you exactly where it installs and comes with its own uninstaller.</p>
+        <div class="ctas">
+          <a class="btn" href="download/UBFlow-Setup-0.2.0.exe" download>Download for Windows <span>→</span></a>
+          <button class="btn ghost" disabled title="Not available yet">Buy · coming soon</button>
+        </div>
+        <p class="fine">Windows may warn on first start because the beta is not code-signed yet: “More info” › “Run anyway”. Bugs &amp; ideas: <a class="tl" href="mailto:support@uniquebaby.de">support@uniquebaby.de</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="next" href="https://uniquebaby.de/lab"><span class="eyebrow">Next chapter</span><span class="giant-s">UB Lab <em>→</em></span></a>
+  <div class="foot-b"><img src="assets/img/un.png" alt="UN"><span>© 2026 MARES Projects GmbH · HRB 760635 · UNIQUEBABY LAB</span><a class="tl" href="https://uniquebaby.de/impressum">Impressum</a><a class="tl" href="https://uniquebaby.de/datenschutz">Datenschutz</a></div>
+</footer>
+
+<script src="app/js/ease.js"></script>
+<script src="assets/demo.js?v=20"></script>
+<script src="assets/site.js?v=20"></script>
+</body>
+</html>

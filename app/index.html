@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>flow</title>
+<link rel="stylesheet" href="css/ubflow.css">
+</head>
+<body>
+<div class="splash" id="splash">
+  <div class="splash-in">
+    <canvas id="splashRing" width="400" height="400"></canvas>
+    <div class="splash-name">flow</div>
+    <div class="splash-tag">Less clicking. <span>More creating.</span></div>
+  </div>
+</div>
+<div id="app">
+  <header>
+    <img class="unlogo" src="img/un.png" alt="UN">
+    <div class="brand">flow</div>
+    <span style="flex:1"></span>
+    <button class="iconbtn" id="openPalette" title="Command palette (Ctrl+K)"></button>
+    <button class="iconbtn" id="openSettings" title="Settings"></button>
+  </header>
+  <nav id="nav"><i class="ind" id="navInd"></i></nav>
+  <main id="main">
+    <section class="view" id="v-quick"></section>
+    <section class="view" id="v-ease"></section>
+    <section class="view" id="v-text"></section>
+    <section class="view" id="v-layers"></section>
+    <section class="view" id="v-keys"></section>
+    <section class="view" id="v-settings"></section>
+  </main>
+</div>
+<div class="status off" id="ctx"><canvas class="mini-ring" id="miniRing" width="36" height="36"></canvas><span>flow</span><span class="st" id="ctxText">Connecting…</span></div>
+<div class="overlay" id="overlay">
+  <div class="palette">
+    <input id="pq" placeholder="Search every command…" autocomplete="off" spellcheck="false">
+    <div class="res" id="pres"></div>
+  </div>
+</div>
+<div class="toast" id="toast"><div class="ic">✓</div><div id="toastMsg"></div></div>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/RoomEnvironment.js"></script>
+<script src="js/ease.js"></script>
+<script src="js/ring.js"></script>
+<script src="js/hero3d.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
