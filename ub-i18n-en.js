@@ -82,11 +82,15 @@ window.UB_I18N_EN = {
  "Startseite": "Home",
  "Impressum": "Imprint",
  "Datenschutz": "Privacy",
- "§<span class=\"bl\">W</span>eniger klicken.<br><em>Mehr erschaffen.</em>": "§<span class=\"bl\">L</span>ess clicking.<br><em>More creating.</em>",
- "§Das echte Panel. <em>Live.</em>": "§The real panel. <em>Live.</em>",
- "§Fünf Studios. <em>Ein Panel.</em>": "§Five studios. <em>One panel.</em>",
- "§Gebaut für <em>deinen</em> Rechner.": "§Built for <em>your</em> machine.",
- "§Hol dir <em>flow.</em>": "§Get <em>flow.</em>",
- "§Windows warnt beim ersten Start eventuell, weil die Beta noch nicht code-signiert ist: „Weitere Informationen“ › „Trotzdem ausführen“. Bugs &amp; Ideen: <a class=\"tl\" href=\"mailto:support@uniquebaby.de\">support@uniquebaby.de</a>": "§Windows may warn on first start because the beta is not code-signed yet: “More info” › “Run anyway”. Bugs &amp; ideas: <a class=\"tl\" href=\"mailto:support@uniquebaby.de\">support@uniquebaby.de</a>",
- "§KEEPITCOMIN – Main <span class=\"muted\">· Ebenen anklicken zum Auswählen · Strg+Klick für mehrere</span>": "§KEEPITCOMIN – Main <span class=\"muted\">· click layers to select · Ctrl+click for more</span>"
+ "§<span class=\"bl\">W</span>eniger klicken.<br><em>Mehr erschaffen.</em>": "<span class=\"bl\">L</span>ess clicking.<br><em>More creating.</em>",
+ "§Das echte Panel. <em>Live.</em>": "The real panel. <em>Live.</em>",
+ "§Fünf Studios. <em>Ein Panel.</em>": "Five studios. <em>One panel.</em>",
+ "§Gebaut für <em>deinen</em> Rechner.": "Built for <em>your</em> machine.",
+ "§Hol dir <em>flow.</em>": "Get <em>flow.</em>",
+ "§Windows warnt beim ersten Start eventuell, weil die Beta noch nicht code-signiert ist: „Weitere Informationen“ › „Trotzdem ausführen“. Bugs &amp; Ideen: <a class=\"tl\" href=\"mailto:support@uniquebaby.de\">support@uniquebaby.de</a>": "Windows may warn on first start because the beta is not code-signed yet: “More info” › “Run anyway”. Bugs &amp; ideas: <a class=\"tl\" href=\"mailto:support@uniquebaby.de\">support@uniquebaby.de</a>",
+ "§KEEPITCOMIN – Main <span class=\"muted\">· Ebenen anklicken zum Auswählen · Strg+Klick für mehrere</span>": "KEEPITCOMIN – Main <span class=\"muted\">· click layers to select · Ctrl+click for more</span>",
+ "@flow – Creative Workflow Control für After Effects & Premiere Pro · UNIQUEBABY LAB": "flow – Creative Workflow Control for After Effects & Premiere Pro · UNIQUEBABY LAB",
+ "@flow von UNIQUEBABY LAB: ein Panel für After Effects und Premiere Pro. Quick-Tools, Ease-Graph, Textanimation, Bewegungsunschärfe und Shortcuts. Weniger klicken. Mehr erschaffen.": "flow by UNIQUEBABY LAB: one panel for After Effects and Premiere Pro. Quick tools, ease graph, text animation, motion blur and shortcuts. Less clicking. More creating.",
+ "@flow – Weniger klicken. Mehr erschaffen.": "flow – Less clicking. More creating.",
+ "@Ein Panel für After Effects und Premiere Pro. Direkt im Browser live ausprobieren.": "One panel for After Effects and Premiere Pro. Try it live in your browser."
 };
