@@ -18,11 +18,11 @@ jobs:
           for f in .github/mac-installer/payload/lab.uniquebaby.ubflow/js/*.js; do node --check "$f"; done
           plutil -lint .github/mac-installer/distribution.xml || xmllint --noout .github/mac-installer/distribution.xml
       - name: Installer bauen
-        run: bash .github/mac-installer/build.sh 0.2.0 dist
+        run: bash .github/mac-installer/build.sh 0.2.1 dist
       - name: Installationstest (mit Fake-Adobe-Ordnern)
         run: |
           sudo mkdir -p "/Applications/Adobe After Effects 2025" "/Applications/Adobe Premiere Pro 2025"
-          hdiutil attach dist/flow-macOS-0.2.0.dmg -nobrowse -mountpoint /tmp/flowdmg
+          hdiutil attach dist/flow-macOS-0.2.1.dmg -nobrowse -mountpoint /tmp/flowdmg
           ls -la /tmp/flowdmg
           pkgutil --check-signature "/tmp/flowdmg/flow Installer.pkg" || true
           sudo installer -pkg "/tmp/flowdmg/flow Installer.pkg" -target / -verbose
@@ -46,7 +46,7 @@ jobs:
         run: |
           mkdir -p shots
           sudo pkgutil --forget de.uniquebaby.ubflow.panel || true
-          hdiutil attach dist/flow-macOS-0.2.0.dmg -nobrowse -mountpoint /tmp/flowdmg2
+          hdiutil attach dist/flow-macOS-0.2.1.dmg -nobrowse -mountpoint /tmp/flowdmg2
           open -a Installer "/tmp/flowdmg2/flow Installer.pkg"
           sleep 12
           screencapture -x shots/installer-1.png || true
@@ -58,7 +58,7 @@ jobs:
         with:
           name: flow-macOS
           path: |
-            dist/flow-macOS-0.2.0.dmg
-            dist/flow-macOS-0.2.0.dmg.sha256
+            dist/flow-macOS-0.2.1.dmg
+            dist/flow-macOS-0.2.1.dmg.sha256
             shots/*.png
           if-no-files-found: warn

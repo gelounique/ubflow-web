@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var E = window.UBFEase, S = window.UBFStore, D = S.data;
-  var VERSION = '0.2.0';
+  var VERSION = '0.2.1';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -209,7 +209,7 @@
    * ================================================================= */
   var hero = null;
   function heroHtml() {
-    return '<div class="card hero"><canvas id="heroCv"></canvas><div class="hcopy"><div class="big">flow<i>.</i></div><div class="meta" id="heroMeta"></div></div></div>';
+    return '<div class="card hero"><canvas id="heroCv"></canvas><div class="hcopy"><div class="big claim">Less clicking.<br><span>More creating.</span></div><div class="meta" id="heroMeta"></div></div></div>';
   }
   function updateHero() {
     var m = $('#heroMeta'); if (!m) return;

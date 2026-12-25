@@ -6,17 +6,17 @@
 <link rel="stylesheet" href="css/ubflow.css">
 </head>
 <body>
+<script src="js/ubmarks.js"></script>
 <div class="splash" id="splash">
   <div class="splash-in">
     <canvas id="splashRing" width="400" height="400"></canvas>
-    <div class="splash-name">flow</div>
+    <div class="splash-name" aria-label="flow"><canvas data-ubmark="flow"></canvas></div>
     <div class="splash-tag">Less clicking. <span>More creating.</span></div>
   </div>
 </div>
 <div id="app">
   <header>
-    <img class="unlogo" src="img/un.png" alt="UN">
-    <div class="brand">flow</div>
+    <canvas class="ubmk" data-ubmark="flow" role="img" aria-label="flow"></canvas>
     <span style="flex:1"></span>
     <button class="iconbtn" id="openPalette" title="Command palette (Ctrl+K)"></button>
     <button class="iconbtn" id="openSettings" title="Settings"></button>

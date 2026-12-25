@@ -2,7 +2,7 @@
 # flow — macOS-Installer: .pkg (Panel für alle Adobe-Versionen) + Deinstaller-App in einer .dmg
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-VER="${1:-0.2.0}"
+VER="${1:-0.2.1}"
 OUT="${2:-$HERE/../../dist}"; WORK="$HERE/../../build-mac"
 rm -rf "$WORK"; mkdir -p "$WORK"/{pkgs,dmg} "$OUT"
 

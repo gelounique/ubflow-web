@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ExtensionManifest Version="7.0" ExtensionBundleId="lab.uniquebaby.ubflow" ExtensionBundleVersion="0.2.0" ExtensionBundleName="UBFlow" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<ExtensionManifest Version="7.0" ExtensionBundleId="lab.uniquebaby.ubflow" ExtensionBundleVersion="0.2.1" ExtensionBundleName="UBFlow" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Author>UNIQUEBABY LAB - Gelo Santino Mares</Author>
   <ExtensionList>
-    <Extension Id="lab.uniquebaby.ubflow.panel" Version="0.2.0"/>
+    <Extension Id="lab.uniquebaby.ubflow.panel" Version="0.2.1"/>
   </ExtensionList>
   <ExecutionEnvironment>
     <HostList>

@@ -334,3 +334,8 @@ nav{background:rgba(14,14,17,.72)}
 .hero{min-height:132px;border-radius:18px}
 .hero .hcopy{min-height:132px}
 .hero .big{font-size:38px}
+
+/* UB-Schriftzug */
+header .ubmk{height:34px;margin:0 0 0 -6px;flex:none;display:block}
+.splash-name canvas{height:58px;display:block;margin:-2px auto -8px}
+.hero .big.claim{font-size:16.5px;line-height:1.08;letter-spacing:-.045em}.hero .big.claim span{color:var(--mut)}
